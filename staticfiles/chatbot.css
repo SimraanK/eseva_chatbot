@@ -1,0 +1,265 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f30000;
+
+}
+
+.chatbot-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 30px;
+    background: #000000;
+    color: white;
+    font-size: 26px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 60px;
+    cursor: pointer;
+    z-index: 10000;
+    padding-top: 5px;
+    transition: transform 0.3s ease-in-out;
+}
+
+svg.bot_svg {
+    margin: 15px;
+}
+
+.chatbot-widget {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 15px;
+    bottom: 95px;
+    /* ensures it ends before chatbot-toggle */
+    right: 30px;
+    width: 350px;
+    background: #1e1e1e;
+    border-radius: 10px;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.7);
+    z-index: 9999;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+.chatbot-widget.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Optional Backdrop */
+.chatbot-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(6px);
+    z-index: 9998;
+    display: none;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+.chatbot-backdrop.show {
+    display: block;
+}
+
+.chat-header {
+    background: #303030;
+    color: #fff;
+    text-align: center;
+    padding: 11px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-box {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+    font-size: 14px;
+    color: white;
+    scroll-behavior: smooth;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+
+}
+
+/* hides scrollbar */
+.chat-box::-webkit-scrollbar {
+    display: none;
+}
+
+.chat-bubble {
+    padding: 10px 12px;
+    margin: 8px 0;
+    border-radius: 10px;
+    max-width: 85%;
+    display: inline-block;
+    word-wrap: break-word;
+    animation: fadeIn 0.3s ease-in;
+}
+
+.chat-bubble.bot {
+    background-color: #333;
+    color: white;
+    align-self: flex-start;
+}
+
+.chat-bubble.user {
+    background-color: #555;
+    color: white;
+    align-self: flex-end;
+    margin-left: auto;
+}
+
+.input-row {
+    display: flex;
+    border-top: 1px solid #333;
+    box-shadow: 0 0 25px #6767674a;
+
+}
+
+.input-row::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    width: 100%;
+    height: 10px;
+    background: linear-gradient(transparent, #000);
+    transform: scaleY(-1);
+}
+
+
+
+input[type="text"] {
+    flex: 1;
+    padding: 13px;
+    font-size: 14px;
+    border: none;
+    background: #222;
+    color: white;
+    outline: none;
+
+}
+
+button {
+    background: #000;
+    color: white;
+    border: none;
+    padding: 0 15px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #222;
+}
+
+.close-btn {
+    cursor: pointer;
+    padding-left: 10px;
+}
+
+.typing-indicator {
+    background: none;
+    display: flex;
+    justify-content: center;
+    padding: 6px;
+}
+
+.suggestions {
+    padding: 8px 40px;
+    /* background: #1a1a1a; */
+    /* border-top: 1px solid #333; */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-start;
+}
+
+.suggestions button {
+    background: #2e2e2e;
+    color: #fff;
+    border: 3px solid #3d3d3d;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+
+}
+
+.suggestions button:hover {
+    background: #444;
+}
+
+/* === Fade In Animation === */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+@media screen and (max-width: 480px) {
+
+
+    body {
+        background-color: red !important;
+    }
+
+    .chatbot-toggle {
+        width: 60px;
+        height: 60px;
+        font-size: 24px;
+        right: 20px;
+        bottom: 20px;
+    }
+
+    svg.bot_svg {
+        margin: 12px;
+        width: 30px;
+        height: 30px;
+        padding: 0;
+    }
+
+    .chatbot-widget {
+        width: 90%;
+        right: 2.5%;
+        top: 5%;
+        bottom: 90px;
+        border-radius: 8px;
+    }
+
+    .chat-header {
+        font-size: 16px;
+        padding: 8px;
+    }
+
+    .chat-box {
+        font-size: 13px;
+    }
+
+    input[type="text"] {
+        font-size: 13px;
+        padding: 10px;
+    }
+
+    .suggestions button {
+        font-size: 12px;
+        padding: 5px 10px;
+    }
+}
